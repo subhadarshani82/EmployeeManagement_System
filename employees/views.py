@@ -64,7 +64,7 @@ def update_employee(request,id):
         if not name or not re.fullmatch(r'[A-Za-z ]+',name):
             messages.error(request,"Name can not be blank and it should contain only Alphabets and Space.",extra_tags='modal')
             return redirect(f'/list_employee/?edit={id}')
-        elif not name or not re.fullmatch(r'[^@]+@[^@]+\.[^@]+',email):
+        elif not email or not re.fullmatch(r'[^@]+@[^@]+\.[^@]+',email):
             messages.error(request,"Email should be valid email.",extra_tags='modal')
             return redirect(f'/list_employee/?edit={id}')
         elif not mobile.isdigit() or len(mobile)!=10 :
